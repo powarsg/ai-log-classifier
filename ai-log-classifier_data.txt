@@ -1,0 +1,66 @@
+Ollama is installed and running on the Mac.
+
+The desired model (e.g., llama3) is pulled using ollama pull llama3 in terminal.
+
+The Python package is installed via pip install ollama.
+
+ollama list
+ollama pull llama3    --> llama3:latest
+
+ollama show --help
+
+ollama show llama3
+ollama show llama3    --verbose
+
+http://localhost:11434
+
+
+Run Open WebUI Docker container or local install.
+  For Docker, run:
+
+  docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+
+  This exposes Open WebUI at http://localhost:3000
+
+Web UI Prompt :
+  You are a precise log classifier.Classify the given Java web application error log line into one of the main categories:
+  Application Error, Database Error, Network Error, Unknown Error, False Positive, No Error.
+
+  Output strict JSON with keys 'category' and 'reason'.
+  'category' must be exactly one of: Application Error, Database Error, Network Error, Unknown Error, False Positive, No Error.
+  Be concise in 'reason'.
+  Log line: 
+
+
+-----------------
+
+python3 cli.py --model llama3:latest  "SocketTimeoutException while calling external API"
+
+python3 cli.py  "SocketTimeoutException while calling external API"
+python3 cli.py  --json  "SocketTimeoutException while calling external API"
+
+python3 cli.py  "java.sql.SQLException: timeout when querying orders"
+python3 cli.py  --json  "user not found"
+
+python3 cli.py  "2024-05-09 11:52:19.415	ORA-12150: TNS:unable to send data"
+python3 cli.py  "2024-05-09 11:52:19.415	ORA-00972: identifier is too long"
+
+python3 cli.py  "2024-05-09 11:52:19.415	java.security.cert.CertificateException: Certificates does not conform to algorithm constraints"
+
+python3 cli.py  "2024-05-09 11:52:19.415	com.ffusion.passwordrecovery.PasswordRecoveryException: User is expired	 "
+python3 cli.py  "2024-03-11 05:52:01#[Thread-450]#ERROR#c.s.b.c.b.bo.CustomBankingServicesImpl### ERROR while executing ESB service :while trying to invoke the method java.lang.Object.toString() of a null object returned from com.ffusion.beans.accounts.Account.get(java.lang.Object) "
+python3 cli.py  "2024-03-11 05:52:02#[Thread-450]#ERROR#c.f.f.b.c.t.CustomTransferFundsProcessingImpl### ==Adding Email to Queue for Transfer SrvrTId [000000000863411169] "
+python3 cli.py  " "
+
+No error:
+python3 cli.py  "2025-01-20T11:10:10.207+05:30 DEBUG 96922 --- [FDB Connector] [ConnectorServerMNCP housekeeper] com.zaxxer.hikari.pool.HikariPool        : ConnectorServerMNCP - Fill pool skipped, pool is at sufficient level."
+python3 cli.py  " 2025-01-20T04:34:52.547+05:30 DEBUG 96922 --- [FDB Connector] [ConnectorServerMNCP connection adder] com.zaxxer.hikari.pool.HikariPool        : ConnectorServerMNCP - Added connection org.postgresql.jdbc.PgConnection@5dd173d0"
+
+python3 cli.py  " 2024-05-09 11:52:19.415	com.sap.banking.common.odata.exception.ApplicationException: {MFA : MFA is required}"
+
+python3 cli.py  " 2024-03-11 05:52:03#[Thread-450]#WARN #com.ffusion.util.logging.DebugLog### DBUtil.returnConnection: Connection is closed "
+
+
+
+
+python3 cli.py  /Users/sagar.powar/projects/LogAnalyzer/git/temp_log/sagar_test_logs.log
