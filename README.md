@@ -1,6 +1,6 @@
-# AI-log-classifier (Java Web App Errors)
+# AI-log-classifier (Any application errors)
 
-Classify application error logs into one of:
+Classify application error logs into one of the following category with reason :
 - Application Error
 - Database Error
 - Network Error
@@ -132,4 +132,3 @@ python cli.py --model llama3.2:1b "SocketTimeoutException while calling external
 
 - If you get connection errors, ensure the Ollama server is running and that `OLLAMA_BASE_URL` points to `.../v1`.
 - If outputs are not JSON, the tool falls back to `Unknown error` with the raw text as the reason.
-
