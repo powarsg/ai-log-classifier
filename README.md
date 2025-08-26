@@ -71,7 +71,7 @@ Sample output:
 ```
 Category: Database error
 Reason:   Mentions SQLException and querying the database; indicates DB timeout.
-
+```
 
 JSON output:
 
